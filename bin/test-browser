@@ -1,0 +1,5 @@
+#!/usr/bin/env bash
+set -euo pipefail
+root="$(cd "$(dirname "$0")/.." && pwd)"
+export BROWSER_PROFILE="${BROWSER_PROFILE:-$root/.browser-profile}"
+exec nix run "$root#test-browser" -- "$@"

@@ -1,0 +1,18 @@
+{
+  "manifest_version": 3,
+  "name": "YouTube yt-dlp",
+  "version": "1.0.0",
+  "description": "Download the current YouTube video with yt-dlp.",
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAqwgP4ZwjK9SEP/czUKi/ewpeJaZff1qmf9wrNNxPvGg49/SlMH/Pd8Ko/b03z3mKvxHTwTpIYrLL5HS2S6A8ofgFzANvVw7M5lCvQ/+/IZayIBrhOXmQGnZ6Ig9vZrXC7/Hibfwmck1Wt7HEIMS9xSy0BoygHOdMzGG2X/erRidqFPnGj7/eJO+9PAI/toQMJuScCGAxP1I42TZxpnIxvv+Q2IW+ZeBXV1htW4e9C71h9gEBBN10EqJa5B2ks9dZ7+9qdC5ziO3Wh09KtNfMdTyCAphckElnKqorsq0Mfb7zDfP0sv510O9uvGvQq5IrBPdaHOUKniVYqkjjBjffHwIDAQAB",
+  "permissions": ["nativeMessaging"],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["*://*.youtube.com/*"],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}
